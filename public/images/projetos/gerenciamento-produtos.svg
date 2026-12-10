@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <!-- Imagem provisória: troque por um print do projeto (ex.: gerenciamento-produtos.png) e atualize src/data/content.js -->
+  <rect width="1200" height="675" fill="#111827"/>
+  <g fill="none" stroke="#1f2937" stroke-width="1">
+    <path d="M0 75h1200M0 150h1200M0 225h1200M0 300h1200M0 375h1200M0 450h1200M0 525h1200M0 600h1200"/>
+    <path d="M100 0v675M200 0v675M300 0v675M400 0v675M500 0v675M600 0v675M700 0v675M800 0v675M900 0v675M1000 0v675M1100 0v675"/>
+  </g>
+  <text x="600" y="320" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="34" fill="#22d3ee">&lt;Gerenciamento de Produtos /&gt;</text>
+  <text x="600" y="380" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="22" fill="#6b7280">imagem provisória</text>
+</svg>
