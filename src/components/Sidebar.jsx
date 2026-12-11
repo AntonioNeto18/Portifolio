@@ -42,7 +42,7 @@ export default function Sidebar() {
 
       <div className="mt-6 flex flex-col gap-5 lg:mt-auto lg:gap-6">
         <a
-          href={profile.resume}
+          href={t(profile.resume)}
           download
           className="group flex items-center overflow-hidden rounded-lg border border-line text-sm font-medium tracking-wide uppercase transition hover:border-accent"
         >

@@ -31,7 +31,8 @@ export const profile = {
   whatsapp: '5511984605852',
   location: 'São Paulo, SP',
   photo: '/images/perfil.jpg',
-  resume: '/curriculo-antonio-neto.pdf',
+  // Currículo baixado pelos botões: o PDF muda conforme o idioma da página
+  resume: { pt: '/curriculo-antonio-neto.pdf', en: '/resume-antonio-neto-en.pdf' },
   linkedin: 'https://www.linkedin.com/in/antonio-neto-2231b7357',
   github: 'https://github.com/AntonioNeto18',
 }
@@ -170,8 +171,8 @@ export const projects = {
       title: { pt: 'WayGo', en: 'WayGo' },
       image: '/images/projetos/waygo.webp',
       description: {
-        pt: 'App mobile com o status do metrô e dos trens de São Paulo em tempo real, cálculo de rotas que desviam de linhas com problema e lembretes na hora de sair de casa. Projeto em equipe de três pessoas, com backend publicado no Render.',
-        en: 'Mobile app with real-time status of São Paulo subway and trains, route planning that avoids lines with problems and reminders when it is time to leave. Built by a team of three, with the backend deployed on Render.',
+        pt: 'App mobile com o status do metrô e dos trens de São Paulo em tempo real, cálculo de rotas que desviam de linhas com problema e lembretes na hora de sair de casa.',
+        en: 'Mobile app with real-time status of São Paulo subway and trains, route planning that avoids lines with problems and reminders when it is time to leave.',
       },
       challenges: {
         pt: [

@@ -39,7 +39,7 @@ export default function Hero() {
           <LuArrowDown className="size-4" aria-hidden />
         </a>
         <a
-          href={profile.resume}
+          href={t(profile.resume)}
           download
           className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-semibold transition hover:border-accent hover:text-accent"
         >

@@ -78,7 +78,8 @@ portifolio/
 │   ├── images/
 │   │   ├── perfil.jpg              # foto de perfil (quadrada)
 │   │   └── projetos/               # prints dos projetos (16:9)
-│   ├── curriculo-antonio-neto.pdf  # arquivo do botão "Baixar currículo"
+│   ├── curriculo-antonio-neto.pdf  # currículo em português
+│   ├── resume-antonio-neto-en.pdf  # currículo em inglês
 │   └── favicon.svg
 ├── src/
 │   ├── data/
@@ -136,7 +137,7 @@ A miniatura e o link para abrir o certificado são gerados a partir do ID.
 | O quê | Como |
 |---|---|
 | Foto de perfil | Substitua `public/images/perfil.jpg` por outra imagem quadrada com o mesmo nome |
-| Currículo | Substitua `public/curriculo-antonio-neto.pdf`, mantendo o nome |
+| Currículo | Substitua `public/curriculo-antonio-neto.pdf` (PT) e `public/resume-antonio-neto-en.pdf` (EN), mantendo os nomes. O botão baixa o arquivo do idioma escolhido na página |
 | Cores | Edite as variáveis `--accent`, `--bg` etc. em `src/index.css` (há um bloco para o tema escuro e outro para o claro) |
 | Menu | Ordem, rótulos e ícones das seções em `src/data/sections.js` |
 
