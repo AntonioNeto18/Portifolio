@@ -63,7 +63,7 @@ export const ui = {
   moreProjects: { pt: 'Ver mais projetos no GitHub', en: 'See more projects on GitHub' },
   challenges: { pt: 'Desafios técnicos', en: 'Technical challenges' },
   toggleTheme: { pt: 'Alternar tema', en: 'Toggle theme' },
-  toggleLang: { pt: 'Switch to English', en: 'Mudar para português' },
+  toggleLang: { pt: 'EN · Switch to English', en: 'PT · Mudar para português' },
   copy: { pt: 'Copiar', en: 'Copy' },
   copied: { pt: 'Copiado!', en: 'Copied!' },
   dragGlobe: { pt: 'Arraste o globo para girar', en: 'Drag the globe to spin it' },

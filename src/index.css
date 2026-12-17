@@ -83,15 +83,28 @@
   }
 }
 
+/* Entrada do topo da página: só desliza, sem começar invisível,
+   para o nome aparecer já na primeira pintura (bom para o Google). */
+.hero-in {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(18px);
+  }
+}
+
 /* Animação de entrada das seções (componente <Reveal />) */
-.reveal {
+/* Só esconde antes de animar quando há JavaScript (classe "js" no <html>).
+   Sem JS, e para robôs de busca, o conteúdo fica visível. */
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -100,7 +113,10 @@
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .hero-in {
+    animation: none;
+  }
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;

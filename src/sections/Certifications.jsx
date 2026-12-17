@@ -6,7 +6,8 @@ import Section from '../components/Section'
 import Reveal from '../components/Reveal'
 
 // Imagem da 1ª página do PDF, gerada pelo próprio Google Drive (arquivo precisa ser público).
-const thumbUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w800`
+// Endereço direto da miniatura do Drive (evita o redirecionamento e o cookie de terceiros)
+const thumbUrl = (id) => `https://lh3.googleusercontent.com/d/${id}=w640`
 const viewUrl = (id) => `https://drive.google.com/file/d/${id}/view`
 
 const SPEED = 40 // velocidade da esteira, em pixels por segundo
@@ -56,6 +57,8 @@ function CertificateSlide({ cert, t, clone }) {
               src={thumbUrl(cert.driveId)}
               alt={clone ? '' : `${t(ui.viewCertificate)}: ${cert.issuer} - ${cert.title}`}
               draggable={false}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               onLoad={() => setStatus('loaded')}
               onError={() => setStatus('error')}

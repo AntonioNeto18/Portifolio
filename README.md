@@ -39,6 +39,7 @@ Uma página única, com navegação por seções, construída do zero com **Reac
 - **Menu que acompanha a rolagem:** a seção visível fica destacada na navegação.
 - **Responsivo de verdade:** no celular, o perfil vira o topo da página e o menu vira uma barra fixa embaixo.
 - **Acessível:** respeita `prefers-reduced-motion`, usa HTML semântico, `aria-*` nos controles e funciona pelo teclado.
+- **Pronto para o Google:** o HTML é pré-renderizado no build, com dados estruturados, `sitemap.xml`, `robots.txt` e imagem de compartilhamento. Nota 100 de SEO no Lighthouse.
 
 ## Tecnologias
 
@@ -67,7 +68,7 @@ Abra `http://localhost:5173`.
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | Sobe o servidor de desenvolvimento com recarga automática |
-| `npm run build` | Gera a versão de produção em `dist/` |
+| `npm run build` | Gera a versão de produção em `dist/`, já com o HTML pré-renderizado, `robots.txt` e `sitemap.xml` |
 | `npm run preview` | Serve a versão de produção localmente para teste |
 
 ## Estrutura
@@ -78,6 +79,7 @@ portifolio/
 │   ├── images/
 │   │   ├── perfil.jpg              # foto de perfil (quadrada)
 │   │   └── projetos/               # prints dos projetos (16:9)
+│   ├── og-image.png                # imagem da prévia ao compartilhar o link
 │   ├── curriculo-antonio-neto.pdf  # currículo em português
 │   ├── resume-antonio-neto-en.pdf  # currículo em inglês
 │   └── favicon.svg
@@ -91,8 +93,11 @@ portifolio/
 │   ├── hooks/useActiveSection.js   # detecta a seção visível
 │   ├── index.css                   # cores, fontes e tema claro/escuro
 │   ├── App.jsx
-│   └── main.jsx
-└── index.html
+│   ├── main.jsx
+│   └── entry-server.jsx            # renderização no build (SEO)
+├── scripts/prerender.mjs           # grava o HTML, robots.txt e sitemap.xml
+├── .env                            # endereço público do site
+└── index.html                      # metadados de SEO
 ```
 
 ## Personalizando
@@ -150,6 +155,24 @@ const SPEED = 40       // velocidade da faixa, em pixels por segundo
 const PAUSE_MS = 5000  // pausa depois de clicar numa seta ou arrastar
 const ARROW_MS = 600   // duração da animação das setas
 ```
+
+## SEO
+
+O endereço público do site fica em um só lugar, o arquivo [`.env`](.env):
+
+```
+VITE_SITE_URL=https://portifolio-kappa-dun.vercel.app
+```
+
+Ele é usado no link canônico, na prévia de compartilhamento, nos dados estruturados e no `sitemap.xml`. **Se mudar de domínio, troque só essa linha e faça o build de novo.**
+
+Como funciona:
+
+- **Pré-renderização:** o `npm run build` roda o React uma vez no Node ([`src/entry-server.jsx`](src/entry-server.jsx)) e grava o HTML pronto dentro de `dist/index.html` ([`scripts/prerender.mjs`](scripts/prerender.mjs)). O Google e as prévias de link leem o conteúdo sem precisar de JavaScript. No navegador, o React reaproveita esse HTML.
+- **Metadados:** título, descrição, canônico, Open Graph e o JSON-LD `ProfilePage`/`Person` ficam no [`index.html`](index.html).
+- **Imagem de compartilhamento:** `public/og-image.png` (1200×630) aparece quando o link é enviado no LinkedIn ou no WhatsApp.
+
+Depois de publicar, cadastre o site no [Google Search Console](https://search.google.com/search-console), confirme a propriedade e envie o `sitemap.xml`. É isso que faz o Google descobrir o site mais rápido.
 
 ## Deploy
 

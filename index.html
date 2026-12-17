@@ -2,26 +2,72 @@
 <html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Antonio Neto | Engenheiro de Software</title>
+    <title>Antonio Neto | Engenheiro de Software · Backend Java</title>
     <meta
       name="description"
-      content="Portfólio de Antonio Neto, estudante de Engenharia de Software na FIAP com foco em backend Java e Spring Boot."
+      content="Portfólio de Antonio Neto (Antonio Jacinto de Andrade Neto), estudante de Engenharia de Software na FIAP com foco em backend Java e Spring Boot. Projetos, habilidades, certificações e contato."
     />
-    <meta property="og:title" content="Antonio Neto | Engenheiro de Software" />
+    <meta name="author" content="Antonio Jacinto de Andrade Neto" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0f1115" />
+
+    <!-- Prévia ao compartilhar o link (LinkedIn, WhatsApp, X...) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Antonio Neto" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:title" content="Antonio Neto | Engenheiro de Software · Backend Java" />
     <meta
       property="og:description"
-      content="Backend Java, Spring Boot, Docker e React. Projetos, habilidades e contato."
+      content="Estudante de Engenharia de Software na FIAP. Backend com Java, Spring Boot e Docker. Veja projetos, habilidades e contato."
     />
-    <meta property="og:image" content="/images/perfil.jpg" />
-    <meta name="theme-color" content="#0f1115" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Antonio Neto, Engenheiro de Software" />
+    <meta property="profile:first_name" content="Antonio" />
+    <meta property="profile:last_name" content="Neto" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Dados estruturados: ajudam o Google a entender quem é a pessoa do site -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "%VITE_SITE_URL%/",
+        "inLanguage": "pt-BR",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Antonio Neto",
+          "alternateName": "Antonio Jacinto de Andrade Neto",
+          "jobTitle": "Engenheiro de Software",
+          "description": "Estudante de Engenharia de Software na FIAP com foco em backend Java e Spring Boot.",
+          "url": "%VITE_SITE_URL%/",
+          "image": "%VITE_SITE_URL%/images/perfil.jpg",
+          "email": "mailto:antoniojacintoa@gmail.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "FIAP - Faculdade de Informática e Administração Paulista" },
+          "knowsAbout": ["Java", "Spring Boot", "Desenvolvimento backend", "APIs REST", "Docker", "React"],
+          "knowsLanguage": ["pt-BR", "en"],
+          "sameAs": ["https://www.linkedin.com/in/antonio-neto-2231b7357", "https://github.com/AntonioNeto18"]
+        }
+      }
+    </script>
+
     <script>
       // Aplica o tema salvo antes do React carregar, para evitar "piscar" a cor errada.
+      // A classe "js" liga as animações de entrada: sem JavaScript o conteúdo aparece direto.
       ;(function () {
+        var root = document.documentElement
+        root.classList.add('js')
         try {
           var theme = localStorage.getItem('theme') || 'dark'
-          var root = document.documentElement
           root.classList.remove('dark', 'light')
           root.classList.add(theme)
           var lang = localStorage.getItem('lang')
@@ -31,7 +77,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

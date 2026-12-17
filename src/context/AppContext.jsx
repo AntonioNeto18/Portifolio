@@ -27,7 +27,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
-    document.title = lang === 'pt' ? 'Antonio Neto | Engenheiro de Software' : 'Antonio Neto | Software Engineer'
+    document.title = lang === 'pt' ? 'Antonio Neto | Engenheiro de Software · Backend Java' : 'Antonio Neto | Software Engineer · Java Backend'
     try {
       localStorage.setItem('lang', lang)
     } catch {}

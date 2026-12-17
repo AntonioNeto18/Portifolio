@@ -35,7 +35,7 @@ export default function App() {
           <Contact />
         </main>
 
-        <footer className="mx-auto max-w-5xl px-6 pb-28 font-mono text-xs text-subtle sm:px-10 lg:px-16 lg:pr-28 lg:pb-10">
+        <footer className="mx-auto max-w-5xl px-6 pb-28 font-mono text-xs text-muted sm:px-10 lg:px-16 lg:pr-28 lg:pb-10">
           <div className="border-t border-line pt-6">
             © {new Date().getFullYear()} {profile.name}
           </div>
