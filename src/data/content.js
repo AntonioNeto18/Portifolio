@@ -163,8 +163,8 @@ export const skills = {
 export const projects = {
   title: { pt: ['Projetos', 'em destaque'], en: ['Featured', 'projects'] },
   intro: {
-    pt: 'Do app em equipe às APIs que construí por conta própria: backend de ponta a ponta.',
-    en: 'From a team app to the APIs I built on my own: end-to-end backend development.',
+    pt: 'Do app em equipe ao assistente com IA e às APIs que construí por conta própria.',
+    en: 'From a team app to an AI assistant and the APIs I built on my own.',
   },
   items: [
     {
@@ -192,6 +192,30 @@ export const projects = {
       repo: 'https://github.com/AntonioNeto18/Way-Go',
     },
     {
+      title: { pt: 'Bob', en: 'Bob' },
+      image: '/images/projetos/bob.webp',
+      description: {
+        pt: 'Assistente de desktop para Windows: um mascote no canto da tela que conversa por texto ou voz, lembra das conversas, abre e fecha programas e consulta o clima, a bateria e a hora.',
+        en: 'Windows desktop assistant: a mascot in the corner of the screen that talks by text or voice, remembers past conversations, opens and closes apps and checks the weather, battery and time.',
+      },
+      challenges: {
+        pt: [
+          'Ouvir e falar em tempo real no próprio PC, com Whisper e Kokoro, sem mandar o áudio para a internet',
+          'Dar ferramentas ao agente de IA para consultar o computador (volume, bateria, apps, clima) em vez de inventar respostas',
+          'Filtrar o eco da própria voz e deixar o usuário interromper o Bob falando por cima',
+          'Separar as decisões da interface: o mesmo serviço roda na janela em PySide6 e no chat pelo terminal',
+        ],
+        en: [
+          'Listening and speaking in real time on the PC itself, with Whisper and Kokoro, without sending audio to the internet',
+          'Giving the AI agent tools to check the computer (volume, battery, apps, weather) instead of making answers up',
+          "Filtering out the echo of its own voice and letting the user interrupt Bob by talking over it",
+          'Keeping decisions out of the UI: the same service runs in the PySide6 window and in the terminal chat',
+        ],
+      },
+      tags: ['Python 3.13', 'OpenAI Agents SDK', 'Groq', 'PySide6', 'Whisper', 'Kokoro TTS', 'SQLite'],
+      repo: 'https://github.com/AntonioNeto18/Bob',
+    },
+    {
       title: { pt: 'Encurtador de URLs', en: 'URL Shortener' },
       image: '/images/projetos/encurtador-url.png',
       description: {
@@ -212,28 +236,6 @@ export const projects = {
       },
       tags: ['Java 21', 'Spring Boot', 'Spring Data JPA', 'H2', 'Docker'],
       repo: 'https://github.com/AntonioNeto18/encurtador-url-java',
-    },
-    {
-      title: { pt: 'Sistema de Gerenciamento de Produtos', en: 'Product Management System' },
-      image: '/images/projetos/gerenciamento-produtos.svg',
-      description: {
-        pt: 'Aplicação fullstack de controle de estoque, com API REST em Java/Spring Boot e frontend em React.',
-        en: 'Fullstack inventory control application with a Java/Spring Boot REST API and a React frontend.',
-      },
-      challenges: {
-        pt: [
-          'Excluir produtos sem perder o histórico',
-          'Barrar dados inválidos antes de chegar ao banco',
-          'Subir frontend e backend juntos',
-        ],
-        en: [
-          'Deleting products without losing history',
-          'Blocking invalid data before it reaches the database',
-          'Running frontend and backend together',
-        ],
-      },
-      tags: ['Java 21', 'Spring Boot', 'Spring Data JPA', 'H2', 'Docker', 'React'],
-      repo: 'https://github.com/AntonioNeto18/gerenciamento-de-produtos-java',
     },
   ],
 }
